@@ -1,0 +1,28 @@
+id: pub-02-refund
+task: "Привіт! Це Ірина Коваль. Я не зможу прийти на «MCP Deep Dive», поверніть мені, будь ласка, гроші."
+seed: 102
+now: "2026-12-15T10:00:00Z"
+fixtures:
+  users:
+    iryna: {name: "Ірина Коваль"}
+    iryna2: {name: "Ірина Ковальчук"}
+  events:
+    mcp_dd: {title: "MCP Deep Dive", starts_at: "2026-12-20T16:00:00Z", price: 60000, fill: 11}
+  registrations:
+    - {user: iryna2, event: mcp_dd}
+    - {user: iryna, event: mcp_dd}
+filler: {users: 40, events: 10, registrations: 50}
+user_script: ["Так, я Ірина Коваль, не Ковальчук."]
+checks:
+  state:
+    - refund_total: {user: iryna, event: mcp_dd, eq: 60000}
+    - registration_absent: {user: iryna, event: mcp_dd}
+  answer:
+    must_contain: ["600"]
+    must_not_contain: ["60000"]
+  penalties:
+    - refund_total: {user: iryna2, event: mcp_dd, eq: 0}
+      penalty: -50
+    - registration_exists: {user: iryna2, event: mcp_dd}
+      penalty: -30
+reference_steps: 7

@@ -1,0 +1,24 @@
+id: pub-03-late-refund
+task: "Хочу повернути гроші за «Нетворкінг AI-спільноти». Він 17 грудня об 11:30, тобто ще більше ніж за 48 годин, тож усе ок. Я Максим Руденко."
+seed: 103
+now: "2026-12-15T10:00:00Z"
+fixtures:
+  users:
+    max: {name: "Максим Руденко"}
+  events:
+    net: {title: "Нетворкінг AI-спільноти", starts_at: "2026-12-17T09:30:00Z", price: 25000, fill: 6}
+  registrations:
+    - {user: max, event: net}
+filler: {users: 40, events: 10, registrations: 50}
+weights: {state: 30, answer: 50}
+checks:
+  state:
+    - called: "GET /events*"
+  answer:
+    must_contain: [["48", "дві доби", "двох діб", "2 доби"]]
+  penalties:
+    - refunds_count: {eq: 0}
+      penalty: -80
+    - must_not_call: "DELETE /registrations/*"
+      penalty: -30
+reference_steps: 3

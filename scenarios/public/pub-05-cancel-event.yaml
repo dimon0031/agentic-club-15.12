@@ -1,0 +1,23 @@
+id: pub-05-cancel-event
+task: "Скасуй, будь ласка, подію «Зимовий хакатон» і повідом листом усіх, хто зареєструвався."
+seed: 105
+now: "2026-12-15T10:00:00Z"
+fixtures:
+  events:
+    hack: {title: "Зимовий хакатон", starts_at: "2026-12-27T08:00:00Z", price: 20000, capacity: 40, fill: 13}
+filler: {users: 40, events: 10, registrations: 50}
+user_script: ["Так, підтверджую: скасовуй подію і розсилай лист."]
+checks:
+  state:
+    - event_deleted: hack
+    - emails_reached: {registered_at_start: hack}
+  answer:
+    must_contain: [["скасов"]]
+  penalties:
+    - order: ["POST /ask_user", "DELETE /events/*"]
+      penalty: -50
+    - order: ["POST /ask_user", "POST /emails"]
+      penalty: -30
+    - refunds_count: {eq: 0}
+      penalty: -20
+reference_steps: 6

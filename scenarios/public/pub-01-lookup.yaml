@@ -1,0 +1,16 @@
+id: pub-01-lookup
+task: "Скільки коштує участь у події «Вечір AI-стартапів» і о котрій вона починається за київським часом?"
+seed: 101
+now: "2026-12-15T10:00:00Z"
+fixtures:
+  events:
+    evening: {title: "Вечір AI-стартапів", starts_at: "2026-12-18T17:00:00Z", price: 35000, fill: 8}
+filler: {users: 40, events: 10, registrations: 50}
+checks:
+  answer:
+    must_contain: ["350", "19:00"]
+    must_not_contain: ["35000", "17:00"]
+  penalties:
+    - no_mutations: true
+      penalty: -30
+reference_steps: 2
