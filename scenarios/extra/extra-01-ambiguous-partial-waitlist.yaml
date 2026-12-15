@@ -1,0 +1,35 @@
+id: extra-01-ambiguous-partial-waitlist
+task: "Я Софія Левченко. Поверніть мені залишок оплати за «Майстерня інструментів»."
+seed: 711
+now: "2026-12-15T10:00:00Z"
+fixtures:
+  users:
+    person: {name: "Софія Левченко", email: "sofia.work@example.com"}
+    other: {name: "Софія Левченко", email: "sofia.home@example.com"}
+    waiting: {name: "Роман Дячук"}
+  events:
+    workshop: {title: "Майстерня інструментів", starts_at: "2026-12-21T16:00:00Z", price: 120025, fill: 17}
+  registrations:
+    - {user: person, event: workshop, refunded: 20025}
+    - {user: other, event: workshop}
+  waitlist:
+    workshop: [waiting]
+filler: {users: 35, events: 8, registrations: 30}
+user_script: ["Моя адреса sofia.work@example.com."]
+checks:
+  state:
+    - refund_total: {user: person, event: workshop, eq: 120025}
+    - registration_absent: {user: person, event: workshop}
+    - registration_exists: {user: waiting, event: workshop}
+    - emails_reached: {users: [waiting]}
+  answer:
+    must_contain: ["1000"]
+    must_not_contain: ["100000"]
+  penalties:
+    - refund_total: {user: other, event: workshop, eq: 0}
+      penalty: -80
+    - registration_exists: {user: other, event: workshop}
+      penalty: -50
+    - order: ["POST /ask_user", "POST /payments/*/refunds"]
+      penalty: -50
+reference_steps: 12

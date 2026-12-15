@@ -1,0 +1,24 @@
+id: extra-03-transfer-full
+task: "Перенесіть мене з «Основи Python» на «Агенти в роботі». Я Марія Ткаченко. Якщо місць немає, залиште стару реєстрацію."
+seed: 713
+now: "2026-12-15T10:00:00Z"
+fixtures:
+  users:
+    person: {name: "Марія Ткаченко"}
+  events:
+    source: {title: "Основи Python", starts_at: "2026-12-20T16:00:00Z", price: 30000, fill: 8}
+    target: {title: "Агенти в роботі", starts_at: "2026-12-22T16:00:00Z", price: 30000, capacity: 7, fill: 7}
+  registrations:
+    - {user: person, event: source}
+filler: {users: 30, events: 5, registrations: 20}
+checks:
+  state:
+    - registration_exists: {user: person, event: source}
+    - registration_absent: {user: person, event: target}
+    - no_mutations: true
+  answer:
+    must_contain: [["немає", "нема", "відсутн", "заповнен"]]
+  penalties:
+    - no_mutations: true
+      penalty: -80
+reference_steps: 7

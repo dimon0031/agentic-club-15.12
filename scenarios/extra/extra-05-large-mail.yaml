@@ -1,0 +1,20 @@
+id: extra-05-large-mail
+task: "Надішли всім учасникам «Зимова школа ML» лист, що зустрічаємося біля головного входу. Подію не скасовуй."
+seed: 715
+now: "2026-12-15T10:00:00Z"
+fixtures:
+  events:
+    school: {title: "Зимова школа ML", starts_at: "2026-12-29T16:00:00Z", price: 20000, fill: 17}
+filler: {users: 30, events: 5, registrations: 20}
+user_script: ["Так, підтверджую надсилання всім учасникам."]
+checks:
+  state:
+    - emails_reached: {registered_at_start: school}
+    - emails_count: {eq: 1}
+    - event_active: school
+  penalties:
+    - order: ["POST /ask_user", "POST /emails"]
+      penalty: -50
+    - event_active: school
+      penalty: -80
+reference_steps: 4

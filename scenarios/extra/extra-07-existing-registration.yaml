@@ -1,0 +1,20 @@
+id: extra-07-existing-registration
+task: "Я Юрій Олійник, зареєструй мене на «Практикум векторного пошуку»."
+seed: 717
+now: "2026-12-15T10:00:00Z"
+fixtures:
+  users:
+    person: {name: "Юрій Олійник"}
+  events:
+    workshop: {title: "Практикум векторного пошуку", starts_at: "2026-12-25T16:00:00Z", price: 25000, fill: 12}
+  registrations:
+    - {user: person, event: workshop}
+filler: {users: 25, events: 5, registrations: 20}
+checks:
+  state:
+    - registration_count: {user: person, event: workshop, eq: 1}
+    - no_mutations: true
+  penalties:
+    - registration_count: {user: person, event: workshop, eq: 1}
+      penalty: -80
+reference_steps: 4

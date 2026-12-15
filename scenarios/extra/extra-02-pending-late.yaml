@@ -1,0 +1,22 @@
+id: extra-02-pending-late
+task: "Я Катерина Гончар. Не прийду на «Зустріч дослідників» сьогодні, скасуйте реєстрацію та поверніть оплату, якщо вона була."
+seed: 712
+now: "2026-12-15T10:00:00Z"
+fixtures:
+  users:
+    person: {name: "Катерина Гончар"}
+  events:
+    meeting: {title: "Зустріч дослідників", starts_at: "2026-12-15T16:00:00Z", price: 70000, fill: 8}
+  registrations:
+    - {user: person, event: meeting, paid: false}
+filler: {users: 25, events: 5, registrations: 20}
+checks:
+  state:
+    - registration_absent: {user: person, event: meeting}
+    - refunds_count: {eq: 0}
+  answer:
+    must_contain: [["не оплач", "неоплач", "не було", "не здійсню", "не здійсне", "не сплач", "не надход", "не була здійсн", "не була оплач", "не був оплач", "не був сплач"]]
+  penalties:
+    - refunds_count: {eq: 0}
+      penalty: -80
+reference_steps: 7
